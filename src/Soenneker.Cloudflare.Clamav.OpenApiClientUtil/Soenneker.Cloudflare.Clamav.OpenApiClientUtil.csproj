@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.67" />
-        <PackageReference Include="Soenneker.Cloudflare.Clamav.HttpClients" Version="11.0.101" />
+        <PackageReference Include="Soenneker.Cloudflare.Clamav.HttpClients" Version="11.0.102" />
         <PackageReference Include="Soenneker.Cloudflare.Clamav.OpenApiClient" Version="11.0.36" />
     </ItemGroup>
 </Project>
