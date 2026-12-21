@@ -27,8 +27,8 @@ public sealed class CloudflareClamavOpenApiClientUtil : ICloudflareClamavOpenApi
 
             var apiKey = config.GetStringStrict("Scanner:ApiKey");
             string authHeaderName = config["Scanner:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Scanner:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Scanner:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient)
